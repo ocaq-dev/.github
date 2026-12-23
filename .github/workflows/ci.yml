@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  CI:
+    name: Validate Org Configs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate workflow & community health files
+        run: |
+          python3 - <<'EOF'
+          import pathlib, yaml
+          for p in pathlib.Path('.').rglob('*.yml'):
+              yaml.safe_load(p.read_text(encoding='utf-8'))
+              print(f"Valid YAML: {p}")
+          assert pathlib.Path('SECURITY.md').exists(), "SECURITY.md missing"
+          assert pathlib.Path('CODEOWNERS').exists(), "CODEOWNERS missing"
+          assert pathlib.Path('profile/README.md').exists(), "profile/README.md missing"
+          print("All org community health files verified.")
+          EOF
