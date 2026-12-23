@@ -1,0 +1,6 @@
+{
+  "name": "Ocaq Standard CI",
+  "description": "Default Ocaq Dev continuous integration build and validation workflow.",
+  "iconName": "octicon shield-check",
+  "categories": ["JavaScript", "TypeScript", "Deployment"]
+}
