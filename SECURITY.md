@@ -12,6 +12,6 @@ Please **do not** open public GitHub issues for undisclosed vulnerabilities, lea
 
 ## Org Security Controls
 
-- Automated secret scanning (Gitleaks) and SAST (Semgrep / gosec / Trivy) on CI/CD pipelines.
+- Automated secret scanning (Gitleaks), SAST (Semgrep), and dependency and misconfiguration scanning (Trivy) on CI/CD pipelines.
 - Dependabot vulnerability alerts and automated security updates enabled organization-wide.
 - Protected default branches with mandatory CI checks on public repositories.
